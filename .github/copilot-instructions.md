@@ -28,11 +28,11 @@
 - Build config: `frontend/vite.config.ts`
 
 ### Specs / Contracts
-- `docs/pipeline-dsl.md`
-- `docs/api-contract.md`
-- `docs/execution-state-machine.md`
-- `docs/agent-troubleshooting-guide.md`
-- `docs/pre-release-checklist.md`
+- `spec/pipeline-dsl.md`
+- `spec/api-contract.md`
+- `spec/execution-state-machine.md`
+- `spec/agent-troubleshooting-guide.md`
+- `spec/pre-release-checklist.md`
 
 ## 2) Golden Commands (First 5 Minutes)
 

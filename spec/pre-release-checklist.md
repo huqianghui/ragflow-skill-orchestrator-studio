@@ -12,7 +12,7 @@
 ## 2. Dev Checklist（开发环境）
 
 ### 2.1 代码与依赖
-- [ ] 关键文档与实现一致：`docs/pipeline-dsl.md`、`docs/api-contract.md`、`docs/execution-state-machine.md`
+- [ ] 关键文档与实现一致：`spec/pipeline-dsl.md`、`spec/api-contract.md`、`spec/execution-state-machine.md`
 - [ ] 前端依赖安装成功：`cd frontend && npm install`
 - [ ] 后端依赖安装成功：`cd backend && pip install -r requirements.txt`
 - [ ] 无未解释的版本漂移（package/requirements 与 lock 实际一致）
@@ -75,7 +75,7 @@
 ### 3.5 可观测与排障
 - [ ] 日志包含 `traceId/pipelineId/version/runId`
 - [ ] 能通过日志定位一次失败请求
-- [ ] 排障文档可用：`docs/agent-troubleshooting-guide.md`
+- [ ] 排障文档可用：`spec/agent-troubleshooting-guide.md`
 
 ---
 

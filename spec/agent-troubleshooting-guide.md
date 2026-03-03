@@ -6,9 +6,9 @@
 - 后端：FastAPI + SQLAlchemy + Alembic + PostgreSQL
 - 前端：Vue 3 + Vite + @logicflow/core
 - 关键文档：
-  - `docs/pipeline-dsl.md`
-  - `docs/api-contract.md`
-  - `docs/execution-state-machine.md`
+  - `spec/pipeline-dsl.md`
+  - `spec/api-contract.md`
+  - `spec/execution-state-machine.md`
 
 ## 2. 快速定位地图
 

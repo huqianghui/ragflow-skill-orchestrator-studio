@@ -15,12 +15,12 @@
 - 交付与运行：Docker Compose（frontend、api、worker、redis、postgres、observability）。
 
 **Steps**
-1. 定义产品与接口契约：完成 docs/prd-mvp.md、docs/api-contract.md、docs/pipeline-dsl.md，冻结节点模型、DAG 校验规则、执行状态机。
+1. 定义产品与接口契约：完成 spec/prd-mvp.md、spec/api-contract.md、spec/pipeline-dsl.md，冻结节点模型、DAG 校验规则、执行状态机。
 2. 搭建后端骨架：创建 backend/app/main.py、backend/app/api、backend/app/core、backend/app/models、backend/app/schemas、backend/alembic。
 3. 实现执行引擎：在 backend/app/execution 建立任务分发、拓扑执行、重试/超时、execution_id 幂等；Celery worker 放在 backend/worker。
 4. 构建前端编排器：在 frontend/src/pages/pipeline 实现画布、节点面板、发布与运行入口；状态与日志页放在 frontend/src/pages/runs。
 5. 打通端到端链路：完成 Pipeline CRUD、发布版本、触发执行、节点日志回传；对接“Custom Skill 风格”输入输出契约。
-6. 加入可观测与审计：在 backend/app/observability 统一 trace_id/log schema，在 docs/operations.md 定义故障排查路径。
+6. 加入可观测与审计：在 backend/app/observability 统一 trace_id/log schema，在 spec/operations.md 定义故障排查路径。
 7. 本地交付与示例：提供 docker-compose.yml、Makefile、examples/sample-pipelines 与 README.md 的快速启动流程。
 
 **Verification**

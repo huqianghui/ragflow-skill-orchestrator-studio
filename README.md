@@ -32,5 +32,5 @@ Frontend: `http://localhost:5173`
 
 ## Agent Guide
 
-- 排障与定位指南：`docs/agent-troubleshooting-guide.md`
-- 上线前检查清单：`docs/pre-release-checklist.md`
+- 排障与定位指南：`spec/agent-troubleshooting-guide.md`
+- 上线前检查清单：`spec/pre-release-checklist.md`
