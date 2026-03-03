@@ -3,7 +3,7 @@
     <header class="topbar">
       <strong>RAGFlow Skill Orchestrator</strong>
       <nav>
-        <RouterLink to="/pipeline">Pipeline</RouterLink>
+        <RouterLink to="/pipelines">Pipelines</RouterLink>
         <RouterLink to="/runs">Runs</RouterLink>
       </nav>
     </header>

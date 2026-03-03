@@ -8,7 +8,7 @@
 - ✅ Workspace static errors: pass (`get_errors` 无报错)
 - ✅ Frontend build: pass (`cd frontend && npm run build`)
 - ✅ Backend compile: pass (`cd backend && .venv/bin/python -m compileall app`)
-- ⚠️ Alembic DB connectivity: fail (PostgreSQL 未启动，`127.0.0.1:5432 connection refused`)
+- ✅ Alembic DB connectivity: Docker PostgreSQL 容器 `ragflow-pg` 已就绪（`docker start ragflow-pg` 即可恢复）
 
 ## 1) Repository Map
 
@@ -52,10 +52,40 @@ pip install -r requirements.txt
 /home/azureuser/ragflow-skill-orchestrator-studio/.venv/bin/python -m compileall app
 ```
 
-### 2.3 DB + Migration
+### 2.3 DB：启动 Docker PostgreSQL（首次）
+```bash
+# 首次创建容器（镜像 postgres:16-alpine，已拉取）
+docker run -d \
+  --name ragflow-pg \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=ragflow_orchestrator \
+  -p 5432:5432 \
+  postgres:16-alpine
+
+# 等待 PG 就绪
+sleep 3
+```
+
+> 容器已存在时，直接 `docker start ragflow-pg` 即可（数据保留）。
+
+### 2.4 DB Migration
 ```bash
 export DATABASE_URL='postgresql+psycopg://postgres:postgres@localhost:5432/ragflow_orchestrator'
 /home/azureuser/ragflow-skill-orchestrator-studio/.venv/bin/alembic upgrade head
+```
+
+### 2.5 容器管理
+```bash
+# 日常启停（数据保留）
+docker start ragflow-pg
+docker stop ragflow-pg
+
+# 查看日志
+docker logs ragflow-pg
+
+# 彻底删除（清空数据，需重新迁移）
+docker rm -f ragflow-pg
 ```
 
 ## 3) Known Pitfalls (Important)
@@ -70,8 +100,11 @@ export DATABASE_URL='postgresql+psycopg://postgres:postgres@localhost:5432/ragfl
 - System `alembic` may not exist
 
 3. DB startup dependency
-- 当前默认依赖本地 PostgreSQL
-- 若 DB 未启动，迁移与后端 DB 相关接口会失败
+- 使用 Docker 容器 `ragflow-pg`（postgres:16-alpine）提供本地 PostgreSQL
+- 容器名: `ragflow-pg`，端口: `5432`，用户/密码: `postgres/postgres`，库名: `ragflow_orchestrator`
+- 每次重启机器后需执行 `docker start ragflow-pg` 再启动后端
+- 若遇到 `connection refused`：先执行 `docker ps` 确认容器运行状态，再用 `docker start ragflow-pg` 恢复
+- **不要替换为 SQLite**：迁移脚本中大量使用 `postgresql.JSONB`，不兼容 SQLite
 
 ## 4) Incident Triage Flow
 
@@ -86,10 +119,12 @@ export DATABASE_URL='postgresql+psycopg://postgres:postgres@localhost:5432/ragfl
 3. 检查依赖版本是否与 `requirements.txt` 一致
 
 ### C. DB/migration fails
-1. 确认 PostgreSQL 运行中
-2. 校验 `DATABASE_URL`
-3. 执行 `alembic upgrade head`
-4. 若失败，先检查连接报错，再检查迁移脚本与表约束
+1. 确认 Docker 容器运行中：`docker ps | grep ragflow-pg`
+2. 若容器未运行：`docker start ragflow-pg && sleep 3`
+3. 若容器不存在（首次或已删除）：参见 Section 2.3 重新创建
+4. 校验 `DATABASE_URL` 环境变量是否已 export
+5. 执行 `/home/azureuser/ragflow-skill-orchestrator-studio/.venv/bin/alembic upgrade head`
+6. 若迁移失败：`docker logs ragflow-pg` 查看 PG 日志，再检查迁移脚本与表约束
 
 ## 5) DSL / Pipeline Debug Entry
 - UI source: `frontend/src/views/PipelinePage.vue`

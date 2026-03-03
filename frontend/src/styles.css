@@ -149,3 +149,49 @@ td {
   padding: 10px;
   border-bottom: 1px solid #e5e7eb;
 }
+
+.back-link {
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 0.9em;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* Node type badge in properties panel */
+.node-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 600;
+  font-family: monospace;
+  border: 1px solid currentColor;
+}
+.node-badge--input        { background: #dbeafe; color: #2563eb; }
+.node-badge--transform    { background: #d1fae5; color: #059669; }
+.node-badge--http_skill   { background: #fef9c3; color: #ca8a04; }
+.node-badge--python_skill { background: #ffe4e6; color: #e11d48; }
+.node-badge--embedding    { background: #f3e8ff; color: #9333ea; }
+.node-badge--output       { background: #ffedd5; color: #ea580c; }
+
+/* Section divider inside property panel */
+.section-divider {
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 6px;
+  margin-top: 4px;
+}
+
+.input-mono {
+  font-family: monospace;
+  font-size: 0.85em;
+}

@@ -79,3 +79,38 @@ export async function listRuns() {
   const { data } = await api.get<Envelope<{ items: RunListItem[]; page: number; pageSize: number; total: number }>>('/runs')
   return data.data
 }
+
+export type PipelineListItem = {
+  pipelineId: string
+  name: string
+  description: string | null
+  updatedAt: string
+}
+
+export type PipelineDetail = {
+  pipelineId: string
+  name: string
+  description: string | null
+  dsl: Record<string, unknown>
+  status: string
+  createdAt: string
+  updatedAt: string
+}
+
+export async function listPipelines(params?: { keyword?: string; page?: number; pageSize?: number }) {
+  const { data } = await api.get<Envelope<{ items: PipelineListItem[]; page: number; pageSize: number; total: number }>>(
+    '/pipelines',
+    { params },
+  )
+  return data.data
+}
+
+export async function getPipeline(pipelineId: string) {
+  const { data } = await api.get<Envelope<PipelineDetail>>(`/pipelines/${pipelineId}`)
+  return data.data
+}
+
+export async function deletePipeline(pipelineId: string) {
+  const { data } = await api.delete<Envelope<{ pipelineId: string; deleted: boolean }>>(`/pipelines/${pipelineId}`)
+  return data.data
+}
